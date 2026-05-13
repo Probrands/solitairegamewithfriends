@@ -1,0 +1,17 @@
+{
+  "name": "solitaire-race",
+  "version": "1.0.0",
+  "description": "Two-player race-style Klondike solitaire. Both players get the same winnable deal, first to clear wins.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "gen-seeds": "node scripts/generate-seeds.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solitaire Race</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="game">
+  <header class="topbar">
+    <div class="brand">
+      <a href="/" title="Back to lobby">Solitaire <span>Race</span></a>
+    </div>
+
+    <div class="room">
+      <div class="room-id">
+        Room <strong id="roomCode">—</strong>
+        <button id="copyLink" class="ghost" title="Copy share link">Copy link</button>
+      </div>
+      <div class="timer" id="timer">--:--</div>
+    </div>
+
+    <div class="players">
+      <div class="player you">
+        <div class="who"><span class="dot you"></span><span id="youName">You</span></div>
+        <div class="bar"><div id="youBar" class="fill you"></div></div>
+        <div class="count"><span id="youCount">0</span>/52</div>
+      </div>
+      <div class="player opp">
+        <div class="who"><span class="dot opp"></span><span id="oppName">Waiting…</span></div>
+        <div class="bar"><div id="oppBar" class="fill opp"></div></div>
+        <div class="count"><span id="oppCount">0</span>/52</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="undoBtn" class="ghost" title="Undo last move">Undo</button>
+      <button id="hintBtn" class="ghost" title="Highlight a useful move">Hint</button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <section class="top-row">
+      <div class="stock-waste">
+        <div class="slot" id="stock" data-pile="stock" title="Click to draw"></div>
+        <div class="slot" id="waste" data-pile="waste"></div>
+      </div>
+      <div class="foundations">
+        <div class="slot foundation" data-pile="foundation" data-suit="0"><span class="suit-hint">♣</span></div>
+        <div class="slot foundation" data-pile="foundation" data-suit="1"><span class="suit-hint">♦</span></div>
+        <div class="slot foundation" data-pile="foundation" data-suit="2"><span class="suit-hint">♥</span></div>
+        <div class="slot foundation" data-pile="foundation" data-suit="3"><span class="suit-hint">♠</span></div>
+      </div>
+    </section>
+
+    <section class="tableau" id="tableau">
+      <div class="col slot" data-pile="tableau" data-col="0"></div>
+      <div class="col slot" data-pile="tableau" data-col="1"></div>
+      <div class="col slot" data-pile="tableau" data-col="2"></div>
+      <div class="col slot" data-pile="tableau" data-col="3"></div>
+      <div class="col slot" data-pile="tableau" data-col="4"></div>
+      <div class="col slot" data-pile="tableau" data-col="5"></div>
+      <div class="col slot" data-pile="tableau" data-col="6"></div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="modal">
+      <h2 id="overlayTitle">Waiting for opponent…</h2>
+      <p id="overlayBody">Share the room code with your friend so the race can begin.</p>
+      <div class="share">
+        <code id="shareCode"></code>
+        <button id="shareCopy" class="primary">Copy link</button>
+      </div>
+      <div class="modal-actions">
+        <button id="overlayClose" class="ghost hidden">Close</button>
+        <a id="overlayRematch" class="primary hidden" href="/">New game</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/klondike.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

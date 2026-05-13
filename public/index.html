@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solitaire Race — Play a friend</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="lobby">
+  <main class="lobby-card">
+    <h1>Solitaire <span>Race</span></h1>
+    <p class="tag">Two players, the same winnable deal. First to clear all four foundations wins.</p>
+
+    <label class="field">
+      <span>Your name</span>
+      <input id="name" type="text" maxlength="20" placeholder="e.g. Alex" autocomplete="off" />
+    </label>
+
+    <div class="actions">
+      <button id="create" class="primary">Create a game</button>
+      <div class="divider"><span>or</span></div>
+      <form id="joinForm" class="join">
+        <input id="roomCode" type="text" maxlength="5" placeholder="ROOM CODE" autocomplete="off" />
+        <button id="join" type="submit" class="secondary">Join</button>
+      </form>
+    </div>
+
+    <p id="status" class="status"></p>
+
+    <details class="how">
+      <summary>How it works</summary>
+      <ul>
+        <li>Click <strong>Create a game</strong> to get a 5-character room code.</li>
+        <li>Send the room code or link to your friend so they can join.</li>
+        <li>Once both players are in, the race starts — same shuffle for both of you.</li>
+        <li>Standard Klondike (draw one). Every deal is verified to be winnable.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="foot">Built for friendly competition · share <code id="hostNote"></code></footer>
+
+  <script src="/lobby.js"></script>
+</body>
+</html>
